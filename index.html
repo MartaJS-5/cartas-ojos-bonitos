@@ -85,7 +85,7 @@ function petals(){const symbols=["✿","♡","❀","♥"];for(let i=0;i<18;i++){
 let published=[],currentItem=null;
 async function init(){
  try{
-  const res=await fetch("./letters.json",{cache:"no-store"});if(!res.ok)throw Error();
+  const res=await fetch("/cartas-ojos-bonitos/letters.json?actualizado=1",{cache:"no-store"});
   const data=await res.json();
   published=(data.letters||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date<=todayISO).sort((a,b)=>a.date.localeCompare(b.date));
   currentItem=published[published.length-1]||null;
