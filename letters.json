@@ -1,0 +1,22 @@
+{
+  "letters": [
+    {
+      "date": "2027-01-21",
+      "title": "Una primera carta",
+      "paragraphs": [
+        "Aquí puedes escribir el primer párrafo de tu carta.",
+        "Añade tantos párrafos como quieras. Esta carta aparecerá el día 21 de enero de 2027."
+      ],
+      "signature": "Con cariño"
+    },
+    {
+      "date": "2027-02-21",
+      "title": "Un nuevo mes, otra carta",
+      "paragraphs": [
+        "Aquí puedes dejar preparada la carta de febrero.",
+        "Las cartas anteriores se guardarán en «Nuestros recuerdos»."
+      ],
+      "signature": "Siempre"
+    }
+  ]
+}

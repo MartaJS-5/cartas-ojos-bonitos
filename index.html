@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f0e5">
+<title>Las cartas para la chica de los ojos bonitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f0e5;--ink:#454633;--muted:#827f6b;--rose:#b98578;--line:#d9d0bd;--olive:#696b4d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 10% 10%,#fffdf7 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#e8dfcd 0,transparent 40%),var(--paper);font-family:"DM Sans",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.wrap{width:min(900px,92vw);margin:auto;padding:35px 0 70px}
+header{text-align:center;margin:10px 0 25px}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+h1{font:clamp(42px,8vw,76px)/.95 Italianno,cursive;font-weight:400;margin:12px 0 8px}.sub{font:italic 14px "Playfair Display",serif;color:var(--muted)}
+.ornament{color:var(--rose);font-size:20px;letter-spacing:10px;margin-top:16px}
+nav{display:flex;justify-content:center;gap:10px;margin:26px 0 30px;flex-wrap:wrap}
+.nav-btn{background:transparent;color:var(--olive);border:1px solid #b9b69f;padding:11px 18px}
+.nav-btn.active{background:var(--olive);color:#fffdf6;border-color:var(--olive)}
+.panel{display:none}.panel.active{display:block}
+.letter{position:relative;max-width:690px;margin:0 auto;background:rgba(255,253,247,.8);border:1px solid rgba(180,164,137,.45);padding:clamp(26px,6vw,58px);box-shadow:0 18px 55px #51462b12;transform:rotate(-.2deg)}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #e6dece;pointer-events:none}
+.letter-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.date{font:italic 13px "Playfair Display",serif;letter-spacing:0;text-transform:none}
+h2{font:clamp(28px,5vw,42px) "Playfair Display",serif;font-weight:400;margin:30px 0 20px}
+.body{font:17px/1.95 "Playfair Display",serif}.body p{margin:0 0 17px}
+.sign{font:36px Italianno,cursive;text-align:right;margin:25px 0 0;color:#66684a}
+.empty{text-align:center;padding:35px 5px}.empty h2{margin-top:0}.empty p{color:var(--muted);line-height:1.8}
+footer{text-align:center;color:var(--muted);font:italic 13px "Playfair Display",serif;margin-top:28px}
+.intro{position:fixed;z-index:10;inset:0;background:rgba(44,43,32,.5);display:grid;place-items:center;padding:22px;backdrop-filter:blur(5px)}
+.intro-card{width:min(480px,100%);background:#f8f3e8;border:1px solid #d6cbb6;padding:48px 30px 38px;text-align:center;box-shadow:0 25px 90px #17160f44;position:relative}
+.intro-card:before{content:"";position:absolute;inset:9px;border:1px solid #e2d8c6;pointer-events:none}
+.intro-flower{font-size:25px;color:var(--rose)}.intro-message{font:clamp(31px,7vw,43px)/1.2 Italianno,cursive;margin:18px auto 28px;max-width:360px}
+button{font:11px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px)}
+.primary{border:1px solid var(--olive);background:var(--olive);color:#fffdf6;padding:13px 25px}
+.secondary{border:1px solid #b9b69f;background:transparent;color:var(--olive);padding:11px 18px}
+.hidden{display:none!important}
+.envelope-area{text-align:center;padding:24px 0 36px}
+.envelope{width:min(330px,78vw);height:205px;margin:12px auto 25px;position:relative;cursor:pointer;perspective:900px;filter:drop-shadow(0 16px 18px #50452c22)}
+.env-back{position:absolute;inset:0;background:#d8c9ad;border:1px solid #b9a98c;border-radius:4px}
+.env-paper{position:absolute;left:8%;right:8%;top:10%;height:78%;background:#fffdf7;border:1px solid #e1d7c6;transition:transform 1s ease;z-index:1}
+.env-front{position:absolute;inset:0;background:#e8ddc8;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.env-flap{position:absolute;inset:0;background:#c9b99b;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:#a96f68;color:#fff4e8;display:grid;place-items:center;font-size:21px;transition:opacity .4s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}.envelope.open .env-paper{transform:translateY(-95px);transition-delay:.35s}.envelope.open .seal{opacity:0}
+.open-hint{font:italic 15px "Playfair Display",serif;color:var(--muted)}
+.letter-content{animation:appear .9s ease both}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.petal{position:fixed;z-index:20;pointer-events:none;top:-30px;font-size:18px;animation:fall 3.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(540deg);opacity:0}}
+.memory-list{max-width:690px;margin:0 auto;display:grid;gap:12px}
+.memory-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:left;background:rgba(255,253,247,.72);border:1px solid #ddd3c1;padding:18px 20px;color:var(--ink);text-transform:none;letter-spacing:0}
+.memory-item strong{display:block;font:19px "Playfair Display",serif;font-weight:400}.memory-item small{display:block;color:var(--muted);margin-top:5px;font:italic 12px "Playfair Display",serif}
+.memory-item .heart{color:var(--rose);font-size:20px}
+.memory-detail{margin:20px auto 0;max-width:690px}
+@media(max-width:520px){.wrap{padding-top:25px}.letter{padding:27px 22px}.body{font-size:16px}.letter-top{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro"><div class="intro-card"><div class="intro-flower">✿</div><div class="intro-message">Lo bueno se hace esperar..., te lo mereces</div><button class="primary" id="start">Continuar</button></div></div>
+<main class="wrap">
+<header><div class="eyebrow">Un pequeño lugar solo nuestro</div><h1>Las cartas para la chica<br>de los ojos bonitos</h1><div class="sub">Unas palabras para encontrarnos, incluso en los días normales.</div><div class="ornament">— ✿ —</div></header>
+<nav><button class="nav-btn active" data-tab="current">La carta del mes</button><button class="nav-btn" data-tab="memories">Nuestros recuerdos</button></nav>
+<section class="panel active" id="current">
+  <div class="envelope-area" id="envelopeArea"></div>
+  <div id="currentLetter"></div>
+</section>
+<section class="panel" id="memories">
+  <div class="letter"><div class="eyebrow">Un lugar para volver</div><h2 style="margin-top:12px">Nuestros recuerdos</h2><p style="font:italic 15px 'Playfair Display',serif;color:var(--muted)">Cada carta guarda un pedacito de nuestra historia.</p></div>
+  <div class="memory-list" id="memoryList" style="margin-top:18px"></div>
+  <div class="memory-detail" id="memoryDetail"></div>
+</section>
+<footer>Hecho despacito, pensado en ti. ♡</footer>
+</main>
+<script>
+const months=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $=id=>document.getElementById(id);
+const today=new Date(), todayISO=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateLabel(iso){const [y,m,d]=iso.split("-").map(Number);return `${d} de ${months[m-1]} de ${y}`;}
+function renderCard(item){return `<article class="letter letter-content"><div class="letter-top"><span>Una carta para ti</span><span class="date">${esc(dateLabel(item.date))}</span></div><h2>${esc(item.title||"Para ti")}</h2><div class="body">${(item.paragraphs||[]).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</div>${item.signature?`<div class="sign">${esc(item.signature)}</div>`:""}</article>`;}
+function petals(){const symbols=["✿","♡","❀","♥"];for(let i=0;i<18;i++){const p=document.createElement("span");p.className="petal";p.textContent=symbols[i%symbols.length];p.style.left=Math.random()*100+"vw";p.style.setProperty("--drift",(Math.random()*180-90)+"px");p.style.animationDelay=(Math.random()*.7)+"s";p.style.color=i%2?"#b98578":"#858565";document.body.appendChild(p);setTimeout(()=>p.remove(),4200);}}
+let published=[],currentItem=null;
+async function init(){
+ try{
+  const res=await fetch("./letters.json",{cache:"no-store"});if(!res.ok)throw Error();
+  const data=await res.json();
+  published=(data.letters||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date<=todayISO).sort((a,b)=>a.date.localeCompare(b.date));
+  currentItem=published[published.length-1]||null;
+  const future=(data.letters||[]).filter(x=>x.date>todayISO).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(currentItem){
+   $("envelopeArea").innerHTML=`<div class="eyebrow">Una sorpresa te está esperando</div><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir el sobre"><div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div></div><div class="open-hint" id="openHint">Toca el sobre para descubrir tu carta</div>`;
+   const open=()=>{const env=$("envelope");if(env.classList.contains("open"))return;env.classList.add("open");$("openHint").textContent="Un momento…";petals();setTimeout(()=>{$("currentLetter").innerHTML=renderCard(currentItem);$("openHint").textContent="Una carta escrita para ti, con todo mi cariño.";},950);};
+   $("envelope").addEventListener("click",open);$("envelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  }else{
+   $("envelopeArea").innerHTML=`<div class="letter empty"><div class="eyebrow">Todavía no ha llegado el momento</div><h2>Una carta está esperando su día</h2><p>${future?`La próxima carta llegará el ${esc(dateLabel(future.date))}.`:"Pronto habrá palabras nuevas esperando aquí."}<br>Mientras tanto, guarda este pequeño secreto. ♡</p></div>`;
+  }
+  renderMemories();
+ }catch(e){$("envelopeArea").innerHTML=`<div class="letter empty"><h2>No hemos podido abrir este pequeño rincón</h2><p>Comprueba que letters.json esté junto a index.html.</p></div>`;}
+}
+function renderMemories(){
+ const old=published.slice(0,-1).reverse();
+ if(!old.length){$("memoryList").innerHTML=`<div class="empty"><p>Cuando llegue una nueva carta, las anteriores se quedarán aquí para siempre. ♡</p></div>`;return;}
+ $("memoryList").innerHTML=old.map((x,i)=>`<button class="memory-item" data-index="${published.length-2-i}"><span><strong>${esc(x.title||"Una carta para ti")}</strong><small>${esc(dateLabel(x.date))}</small></span><span class="heart">♡</span></button>`).join("");
+ document.querySelectorAll(".memory-item").forEach(btn=>btn.addEventListener("click",()=>{$("memoryDetail").innerHTML=renderCard(published[Number(btn.dataset.index)]);$("memoryDetail").scrollIntoView({behavior:"smooth",block:"start"});}));
+}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));}));
+$("start").addEventListener("click",()=>{$("intro").classList.add("hidden");init();});
+</script>
+</body></html>

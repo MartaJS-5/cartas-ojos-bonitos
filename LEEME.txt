@@ -1,0 +1,43 @@
+LAS CARTAS PARA LA CHICA DE LOS OJOS BONITOS — GUÍA
+
+ARCHIVOS
+- index.html: página web con sobre animado, flores/corazones y sección «Nuestros recuerdos».
+- letters.json: cartas y fechas.
+- LEEME.txt: esta guía.
+
+SUBIR A GITHUB PAGES (GRATIS)
+1. Entra en https://github.com e inicia sesión.
+2. Pulsa el + de arriba a la derecha y elige New repository.
+3. Nombre: cartas-ojos-bonitos. Puedes marcar Public. Pulsa Create repository.
+4. En la página del repositorio, pulsa Add file → Upload files.
+5. Descomprime este ZIP en tu ordenador. Arrastra index.html, letters.json y LEEME.txt a la zona de carga.
+6. Pulsa Commit changes.
+7. Abre Settings → Pages.
+8. En Build and deployment elige Deploy from a branch.
+9. En Branch selecciona main y / (root). Pulsa Save.
+10. Espera un par de minutos. GitHub mostrará una dirección parecida a https://TUUSUARIO.github.io/cartas-ojos-bonitos/
+
+EDITAR / PREPARAR CARTAS
+1. En el repositorio, abre letters.json y pulsa el lápiz (Edit).
+2. Cada carta usa este formato:
+{
+  "date": "2027-03-21",
+  "title": "Título de la carta",
+  "paragraphs": ["Primer párrafo.", "Segundo párrafo."],
+  "signature": "Tu firma"
+}
+3. Añade cada carta dentro del array "letters", separando objetos con una coma.
+4. La fecha debe ser AAAA-MM-21. Puedes preparar meses futuros por adelantado.
+5. Pulsa Commit changes para guardar.
+La página muestra como carta del mes la última carta cuya fecha ya haya llegado. Las cartas anteriores aparecen en «Nuestros recuerdos». Las cartas futuras no se muestran antes de su fecha.
+
+GRABAR LA PEGATINA NFC
+1. Abre NFC Tools en el móvil.
+2. Entra en Escribir → Añadir registro → URL/URI.
+3. Pega la dirección pública de GitHub Pages.
+4. Pulsa Escribir y acerca el móvil a la pegatina.
+5. Comprueba el enlace acercando el móvil a la tarjeta.
+La pegatina guarda la dirección fija; no hace falta reprogramarla cada mes.
+
+IMPORTANTE
+GitHub Pages publica el contenido de forma pública. Cualquiera que tenga la dirección podrá ver las cartas. Evita incluir datos privados. Tras guardar cambios, la publicación puede tardar un poco en actualizarse.
